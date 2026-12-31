@@ -4,7 +4,7 @@ import { Search, Plus, MoreVertical, CheckCheck, Pin } from "lucide-react"
 import { toast } from "sonner"
 import { api, ENDPOINT } from "@/lib/api"
 
-function ChatList() {
+function ChatList({setSelectedUser }) {
   const [activeFilter, setActiveFilter] = useState("All")
   const [search, setSearch] = useState("")
   const [userList, setUserList] = useState([])
@@ -165,12 +165,14 @@ function ChatList() {
             <button
               key={chat.id}
               type="button"
+              onClick={()=>{setSelectedUser(chat)}}
               className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-[#F5FAF6] transition"
             >
 
               <div className="relative shrink-0">
                 <div className="w-12 h-12 rounded-full bg-[#E5F9EB] text-[#159B50] flex items-center justify-center font-semibold text-lg">
-                  {chat.avatar}
+      
+                  {chat.name?.charAt(0).toUpperCase()}
                 </div>
 
                 {chat.online && (

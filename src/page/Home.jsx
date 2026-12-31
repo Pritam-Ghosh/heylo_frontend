@@ -1,41 +1,62 @@
 import ChatWindow from '@/components/atom/ChatWindow'
 import { api, ENDPOINT } from '@/lib/api'
+import { MessageCircle } from 'lucide-react'
 import React, { useEffect } from 'react'
+import { useOutletContext } from 'react-router-dom'
 
 function Home() {
 
+  const { selectedUser } = useOutletContext()
+  useEffect(() => {
+    const handleSubmit = async () => {
+      // e.preventDefault()
+      console.log("start")
+      try {
+        const resp = await api.get(ENDPOINT.profile)
+        console.log("signup: ", resp)
+        // if (!formData.email.trim() || !formData.password.trim()) {
+        //   toast.error("Please fill in all fields")
+        //   return
+        // }
+        // if (resp.data.status === "success") {
+        //   toast.success("Login successfully!")
+        //   // navigate("/")
+        //   console.log("hi")
+        // }
+        console.log("end")
+      } catch (err) {
+        toast.error(err.response?.data?.message || "Login failed")
 
-    useEffect(() => {
-      const handleSubmit = async () => {
-        // e.preventDefault()
-        console.log("start")
-        try {
-          const resp = await api.get(ENDPOINT.profile)
-          console.log("signup: ", resp)
-          // if (!formData.email.trim() || !formData.password.trim()) {
-          //   toast.error("Please fill in all fields")
-          //   return
-          // }
-          // if (resp.data.status === "success") {
-          //   toast.success("Login successfully!")
-          //   // navigate("/")
-          //   console.log("hi")
-          // }
-          console.log("end")
-        } catch (err) {
-          toast.error(err.response?.data?.message || "Login failed")
-
-        }
       }
-      handleSubmit()
-    }, [])
+    }
+    handleSubmit()
+  }, [])
 
-  return (
-<>
 
-<ChatWindow/>
-</>
-  )
+  if (!selectedUser) {
+    return <>
+      <div className="flex h-full flex-col items-center justify-center bg-muted/30">
+      <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
+        <MessageCircle size={38} className="text-primary" />
+      </div>
+
+      <h2 className="text-2xl font-semibold text-foreground">
+        Welcome to Heylo
+      </h2>
+
+      <p className="mt-2 text-sm text-muted-foreground">
+        Select a conversation to start chatting.
+      </p>
+    </div>
+    </>
+  }
+  return <ChatWindow />
+
+
+
+      
+
+  
 }
 
 export default Home

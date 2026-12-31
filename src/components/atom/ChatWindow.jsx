@@ -15,8 +15,9 @@ import {
     Trash2,
     ChevronRight
 } from "lucide-react"
-
-function ChatWindow() {
+import { useOutletContext } from "react-router-dom"
+function ChatWindow({}) {
+    const {selectedUser} = useOutletContext()
     const messages = [
         { id: 1, type: "received", message: "Hey!", time: "10:12 AM" },
         { id: 2, type: "received", message: "How are you?", time: "10:12 AM" },
@@ -31,18 +32,18 @@ function ChatWindow() {
     return (
         <div className="flex h-full w-full overflow-hidden bg-white">
 
-            {/* Main Chat */}
+         
             <div className="flex min-w-0 flex-1 flex-col">
 
-                {/* Header */}
+          
                 <div className="flex h-20 shrink-0 items-center justify-between border-b border-gray-100 px-6">
                     <div className="flex items-center gap-3">
                         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-xl font-semibold text-green-700">
-                            A
+                         {selectedUser?.name?.charAt(0).toUpperCase()}
                         </div>
 
                         <div>
-                            <h2 className="font-semibold text-gray-900">Ananya</h2>
+                            <h2 className="font-semibold text-gray-900">{selectedUser?.name}</h2>
                             <p className="flex items-center gap-1.5 text-sm text-gray-500">
                                 <span className="h-2 w-2 rounded-full bg-green-500" />
                                 Online
