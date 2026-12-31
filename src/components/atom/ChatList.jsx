@@ -1,11 +1,13 @@
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Search, Plus, MoreVertical, CheckCheck, Pin } from "lucide-react"
+import { toast } from "sonner"
+import { api, ENDPOINT } from "@/lib/api"
 
 function ChatList() {
   const [activeFilter, setActiveFilter] = useState("All")
   const [search, setSearch] = useState("")
-
+  const [userList, setUserList] = useState([])
   const chats = [
     {
       id: 1,
@@ -77,14 +79,34 @@ function ChatList() {
 
     return matchesSearch && matchesFilter
   })
+  useEffect(() => {
+    const handleSubmit = async () => {
+      // e.preventDefault()
+      try {
+        console.log("user:")
+        const resp = await api.get(ENDPOINT.allUser)
+        setUserList(resp.data.userList)
+        console.log("userlist---:")
+        console.log("userlist: ", resp)
+        // setUserList()
+        // if (!formData.email.trim() || !formData.password.trim()) {
+        //   toast.error("Please fill in all fields")
+        //   return
+        // }
+        // if (resp.data.status === "success") {
+        //   toast.success("Login successfully!")
+        //   // navigate("/")
+        //   console.log("hi")
+        // }
+        console.log("end")
+      } catch (err) {
+        toast.error(err.response?.data?.message || "Login failed")
 
+      }
+    }
+    handleSubmit()
+  }, [])
 
-
-
-
-
-
-  
   return (
     <section className="w-[440px] shrink-0 h-screen bg-white border-r border-gray-200 flex flex-col">
 
@@ -124,11 +146,10 @@ function ChatList() {
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}
-              className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition ${
-                activeFilter === filter
-                  ? "bg-[#E5F9EB] text-[#159B50]"
-                  : "bg-gray-50 text-gray-500 hover:bg-gray-100"
-              }`}
+              className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition ${activeFilter === filter
+                ? "bg-[#E5F9EB] text-[#159B50]"
+                : "bg-gray-50 text-gray-500 hover:bg-gray-100"
+                }`}
             >
               {filter}
             </button>
@@ -139,8 +160,8 @@ function ChatList() {
 
       <div className="flex-1 overflow-y-auto">
 
-        {filteredChats.length > 0 ? (
-          filteredChats.map((chat) => (
+        {userList.length > 0 ? (
+          userList.map((chat) => (
             <button
               key={chat.id}
               type="button"

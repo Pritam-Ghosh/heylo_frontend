@@ -1,3 +1,4 @@
+import ChatWindow from '@/components/atom/ChatWindow'
 import { api, ENDPOINT } from '@/lib/api'
 import React, { useEffect } from 'react'
 
@@ -30,7 +31,10 @@ function Home() {
     }, [])
 
   return (
-    < div > Home</div >
+<>
+
+<ChatWindow/>
+</>
   )
 }
 

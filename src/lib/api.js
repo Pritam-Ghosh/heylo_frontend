@@ -7,6 +7,7 @@ export const ENDPOINT = {
 login: "/auth/login",
 signup: "/auth/signup",
 profile: "/auth/profile",
+allUser: "/auth/allUser",
     googleLogin: "/auth/google-login"
 }
 
