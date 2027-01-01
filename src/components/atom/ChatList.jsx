@@ -85,7 +85,7 @@ const navigate  = useNavigate()
       try {
         console.log("user:")
         const resp = await api.get(ENDPOINT.allUser)
-        setUserList(resp.data.userList)
+        setUserList(resp.data.userList || [])
         console.log("userlist---:")
         console.log("userlist: ", resp)
 
@@ -151,10 +151,10 @@ const navigate  = useNavigate()
 
       <div className="flex-1 overflow-y-auto">
 
-        {userList.length > 0 ? (
+        {userList?.length > 0 ? (
           userList.map((chat) => (
             <button
-              key={chat.id}
+              key={chat._id}
               type="button"
          onClick={() => {
     setSelectedUser(chat)

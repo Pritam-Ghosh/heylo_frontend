@@ -6,6 +6,8 @@ import AppLayout from './layout/AppLayout';
 import Home from './page/Home';
 import { Toaster } from 'sonner';
 import { io } from 'socket.io-client';
+import ProtectedRoute from './components/ProtectedRoute';
+import ProfileWindow from './components/atom/ProfileWindow';
 function App() {
 
   const socket = io(import.meta.env.VITE_PUBLIC_API.replace("/api", ""))
@@ -19,10 +21,12 @@ function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-
-        <Route path="/" element={<AppLayout />}>
-          <Route index element={<Home />} />
-          <Route path="/chat/:id" element={<Home />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<AppLayout />}>
+            <Route index element={<Home />} />
+            <Route path="/chat/:id" element={<Home />} />
+            <Route path="profile" element={<ProfileWindow />} />
+          </Route>
         </Route>
       </Routes>
 

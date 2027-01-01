@@ -11,9 +11,9 @@ import {
 
 function Navigation() {
   const navItems = [
-    { icon: MessageCircle, path: "/app/chat", label: "Chats" },
-    { icon: CircleDot, path: "/app/status", label: "Status" },
-    { icon: Users, path: "/app/communities", label: "Communities" }
+    { icon: MessageCircle, path: "/", label: "Chats" },
+    { icon: CircleDot, path: "/status", label: "Status" },
+    { icon: Users, path: "/communities", label: "Communities" }
   ]
 
   return (
@@ -71,7 +71,7 @@ function Navigation() {
         </button>
 
         <NavLink
-          to="/app/profile"
+          to="/profile"
           title="Profile"
           className={({ isActive }) =>
             `w-12 h-12 flex items-center justify-center rounded-full transition-all ${
