@@ -1,62 +1,64 @@
 import ChatWindow from '@/components/atom/ChatWindow'
 import { api, ENDPOINT } from '@/lib/api'
+import { socket } from '@/lib/socket'
 import { MessageCircle } from 'lucide-react'
-import React, { useEffect } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { useOutletContext, useParams } from 'react-router-dom'
 
 function Home() {
+  const { selectedUser } = useOutletContext();
+  const [currentUser, setCurrentUser] = useState(null);
 
-  const { selectedUser } = useOutletContext()
   useEffect(() => {
-    const handleSubmit = async () => {
-      // e.preventDefault()
-      console.log("start")
+    const handleProfile = async () => {
       try {
         const resp = await api.get(ENDPOINT.profile)
-        console.log("signup: ", resp)
-        // if (!formData.email.trim() || !formData.password.trim()) {
-        //   toast.error("Please fill in all fields")
-        //   return
-        // }
-        // if (resp.data.status === "success") {
-        //   toast.success("Login successfully!")
-        //   // navigate("/")
-        //   console.log("hi")
-        // }
-        console.log("end")
+        console.log("profile: ", resp)
+        setCurrentUser(resp.data.user)
       } catch (err) {
-        toast.error(err.response?.data?.message || "Login failed")
-
+        console.log("err: ", err.message)
       }
     }
-    handleSubmit()
+    handleProfile()
   }, [])
+
+  useEffect(() => {
+    const userId = currentUser?._id
+    console.log("user: ", userId)
+    if (!userId) return
+    socket.connect()
+    socket.emit("join-room", userId)
+
+    return () => {
+      socket.disconnect()
+    }
+  }, [currentUser])
 
 
   if (!selectedUser) {
     return <>
       <div className="flex h-full flex-col items-center justify-center bg-muted/30">
-      <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
-        <MessageCircle size={38} className="text-primary" />
+        <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
+          <MessageCircle size={38} className="text-primary" />
+        </div>
+
+        <h2 className="text-2xl font-semibold text-foreground">
+          Welcome to Heylo
+        </h2>
+
+        <p className="mt-2 text-sm text-muted-foreground">
+          Select a conversation to start chatting.
+        </p>
       </div>
-
-      <h2 className="text-2xl font-semibold text-foreground">
-        Welcome to Heylo
-      </h2>
-
-      <p className="mt-2 text-sm text-muted-foreground">
-        Select a conversation to start chatting.
-      </p>
-    </div>
     </>
   }
-  return <ChatWindow />
+  return <ChatWindow selectedUser={selectedUser} currentUserId={currentUser?._id} />
 
 
 
-      
 
-  
+
+
 }
 
 export default Home

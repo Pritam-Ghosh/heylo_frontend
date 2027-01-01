@@ -1,4 +1,5 @@
 
+import { socket } from "@/lib/socket"
 import {
     Video,
     Phone,
@@ -15,31 +16,85 @@ import {
     Trash2,
     ChevronRight
 } from "lucide-react"
-import { useOutletContext } from "react-router-dom"
-function ChatWindow({}) {
-    const {selectedUser} = useOutletContext()
-    const messages = [
-        { id: 1, type: "received", message: "Hey!", time: "10:12 AM" },
-        { id: 2, type: "received", message: "How are you?", time: "10:12 AM" },
-        { id: 3, type: "sent", message: "Hey! I am good. 😊", time: "10:14 AM" },
-        { id: 4, type: "sent", message: "How about you?", time: "10:14 AM" },
-        { id: 5, type: "received", message: "I am also good!", time: "10:16 AM" },
-        { id: 6, type: "received", message: "Are you free later today?", time: "10:16 AM" },
-        { id: 7, type: "sent", message: "Yes, I am free. What's up?", time: "10:18 AM" },
-        { id: 8, type: "received", message: "Can you send me the file?", time: "10:24 AM" }
-    ]
+import { useEffect, useState } from "react"
 
+function ChatWindow({ selectedUser,currentUserId }) {
+    console.log("Selected User:", selectedUser)
+    const [message, setMessage] = useState("")
+    const [messages, setMessages] = useState([])
+console.log("Current User ID:", currentUserId)
+console.log("Selected User ID:", selectedUser?._id)
+console.log("Message:", message)
+
+
+useEffect(() => {
+    
+    const handleReceiveMessage = (data) => {
+        if (data.senderId !== selectedUser?._id) return
+
+        setMessages((prev) => [
+            ...prev,
+            {
+                id: Date.now(),
+                type: "received",
+                message: data.message,
+                time: new Date(data.time).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
+            }
+        ])
+    }
+
+    socket.on("receive-message", handleReceiveMessage)
+
+    return () => {
+        socket.off("receive-message", handleReceiveMessage)
+    }
+}, [selectedUser?._id])
+
+const handleSend = () => {
+    if (!message.trim() || !currentUserId || !selectedUser?._id) return
+
+    const messageData = {
+        senderId: currentUserId,
+        receiverId: selectedUser._id,
+        message: message.trim(),
+        time: new Date()
+    }
+
+    socket.emit("send-message", messageData)
+
+    setMessages((prev) => [
+        ...prev,
+        {
+            id: Date.now(),
+            type: "sent",
+            message: messageData.message,
+            time: new Date(messageData.time).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            })
+        }
+    ])
+
+    setMessage("")
+}
+
+useEffect(() => {
+    setMessages([])
+}, [selectedUser?._id])
     return (
         <div className="flex h-full w-full overflow-hidden bg-white">
 
-         
+
             <div className="flex min-w-0 flex-1 flex-col">
 
-          
+
                 <div className="flex h-20 shrink-0 items-center justify-between border-b border-gray-100 px-6">
                     <div className="flex items-center gap-3">
                         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-xl font-semibold text-green-700">
-                         {selectedUser?.name?.charAt(0).toUpperCase()}
+                            {selectedUser?.name?.charAt(0).toUpperCase()}
                         </div>
 
                         <div>
@@ -58,7 +113,7 @@ function ChatWindow({}) {
                     </div>
                 </div>
 
-                {/* Messages */}
+
                 <div className="flex-1 space-y-4 overflow-y-auto bg-[#F7FAF8] px-6 py-5">
 
                     <div className="flex justify-center">
@@ -72,11 +127,10 @@ function ChatWindow({}) {
                             key={item.id}
                             className={`flex ${item.type === "sent" ? "justify-end" : "justify-start"}`}
                         >
-                            <div className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-sm ${
-                                item.type === "sent"
-                                    ? "rounded-br-sm bg-[#DCFCE7]"
-                                    : "rounded-bl-sm border border-gray-100 bg-white"
-                            }`}>
+                            <div className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-sm ${item.type === "sent"
+                                ? "rounded-br-sm bg-[#DCFCE7]"
+                                : "rounded-bl-sm border border-gray-100 bg-white"
+                                }`}>
                                 <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
                                     <p className="text-sm text-gray-800">{item.message}</p>
                                     <span className="whitespace-nowrap text-[11px] text-gray-500">
@@ -90,7 +144,7 @@ function ChatWindow({}) {
                         </div>
                     ))}
 
-                    <div className="flex justify-end">
+                    {/* <div className="flex justify-end">
                         <div className="max-w-[80%] rounded-2xl rounded-br-sm bg-[#DCFCE7] p-2 shadow-sm">
                             <img
                                 src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600"
@@ -101,11 +155,10 @@ function ChatWindow({}) {
                                 10:20 AM <span className="ml-1 text-blue-500">✓✓</span>
                             </p>
                         </div>
-                    </div>
+                    </div> */}
 
                 </div>
 
-                {/* Message Composer */}
                 <div className="flex h-20 shrink-0 items-center gap-3 border-t border-gray-100 px-5">
                     <button className="text-gray-500">
                         <Smile size={23} />
@@ -117,18 +170,20 @@ function ChatWindow({}) {
 
                     <input
                         type="text"
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
                         placeholder="Type a message..."
                         className="h-12 min-w-0 flex-1 rounded-full bg-gray-100 px-5 text-sm outline-none focus:ring-2 focus:ring-green-100"
                     />
 
-                    <button className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-600 text-white hover:bg-green-700">
+                    <button onClick={handleSend} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-600 text-white hover:bg-green-700">
                         <Send size={19} />
                     </button>
                 </div>
             </div>
 
-     
-     
+
+
         </div>
     )
 }

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { Search, Plus, MoreVertical, CheckCheck, Pin } from "lucide-react"
 import { toast } from "sonner"
 import { api, ENDPOINT } from "@/lib/api"
+import { useNavigate } from "react-router-dom"
 
 function ChatList({setSelectedUser }) {
   const [activeFilter, setActiveFilter] = useState("All")
@@ -65,7 +66,7 @@ function ChatList({setSelectedUser }) {
       group: true
     }
   ]
-
+const navigate  = useNavigate()
   const filters = ["All", "Unread", "Favorites", "Groups"]
 
   const filteredChats = chats.filter((chat) => {
@@ -81,23 +82,13 @@ function ChatList({setSelectedUser }) {
   })
   useEffect(() => {
     const handleSubmit = async () => {
-      // e.preventDefault()
       try {
         console.log("user:")
         const resp = await api.get(ENDPOINT.allUser)
         setUserList(resp.data.userList)
         console.log("userlist---:")
         console.log("userlist: ", resp)
-        // setUserList()
-        // if (!formData.email.trim() || !formData.password.trim()) {
-        //   toast.error("Please fill in all fields")
-        //   return
-        // }
-        // if (resp.data.status === "success") {
-        //   toast.success("Login successfully!")
-        //   // navigate("/")
-        //   console.log("hi")
-        // }
+
         console.log("end")
       } catch (err) {
         toast.error(err.response?.data?.message || "Login failed")
@@ -165,7 +156,11 @@ function ChatList({setSelectedUser }) {
             <button
               key={chat.id}
               type="button"
-              onClick={()=>{setSelectedUser(chat)}}
+         onClick={() => {
+    setSelectedUser(chat)
+    navigate(`/chat/${chat._id}`)
+}}
+              
               className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-[#F5FAF6] transition"
             >
 
