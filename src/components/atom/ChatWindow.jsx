@@ -1,5 +1,6 @@
 
 import { socket } from "@/lib/socket"
+import { api,ENDPOINT } from "@/lib/api"
 import {
     Video,
     Phone,
@@ -19,6 +20,9 @@ import {
 import { useEffect, useState } from "react"
 
 function ChatWindow({ selectedUser,currentUserId }) {
+    console.log("ChatWindow mounted")
+console.log("Selected User:", selectedUser?._id)
+console.log("Current User:", currentUserId)
     console.log("Selected User:", selectedUser)
     const [message, setMessage] = useState("")
     const [messages, setMessages] = useState([])
@@ -30,8 +34,8 @@ console.log("Message:", message)
 useEffect(() => {
     
     const handleReceiveMessage = (data) => {
-        if (data.senderId !== selectedUser?._id) return
 
+if (String(data.senderId) !== String(selectedUser?._id)) return
         setMessages((prev) => [
             ...prev,
             {
@@ -81,9 +85,32 @@ const handleSend = () => {
     setMessage("")
 }
 
+
+
+
 useEffect(() => {
-    setMessages([])
-}, [selectedUser?._id])
+    if (!selectedUser?._id || !currentUserId) return
+
+    const getMessages = async () => {
+        try {
+            const resp = await api.get(ENDPOINT.messages(selectedUser._id))
+
+            setMessages(resp.data.messages.map((item) => ({
+                id: item._id,
+                type: String(item.sender) === String(currentUserId) ? "sent" : "received",
+                message: item.message,
+                time: new Date(item.createdAt).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
+            })))
+        } catch (err) {
+            console.log("Fetch messages error:", err.response?.data || err.message)
+        }
+    }
+
+    getMessages()
+}, [selectedUser?._id, currentUserId])
     return (
         <div className="flex h-full w-full overflow-hidden bg-white">
 
