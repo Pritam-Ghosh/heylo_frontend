@@ -1,10 +1,13 @@
 
 import { createContext, useContext, useEffect, useState } from "react"
 import { api, ENDPOINT } from "@/lib/api"
+import { useNavigate } from "react-router-dom"
+import { socket } from "@/lib/socket"
 
 const UserContext = createContext(null)
 
 export function UserProvider({ children }) {
+    const navigate = useNavigate()
     const [currentUser, setCurrentUser] = useState(null)
     const [loading, setLoading] = useState(true)
 
@@ -23,8 +26,22 @@ export function UserProvider({ children }) {
         getProfile()
     }, [])
 
+    const logout = async () => {
+    try {
+        await api.post(ENDPOINT.logout)
+        setCurrentUser(null)
+        navigate("/login")
+    } catch (error) {
+        console.log(error.response?.data?.message || error.message)
+    }
+}
+useEffect(() => {
+    if (!currentUser?._id) return
+    socket.connect()
+    return () => socket.disconnect()
+}, [currentUser?._id])
     return (
-        <UserContext.Provider value={{ currentUser, setCurrentUser, loading }}>
+        <UserContext.Provider value={{ currentUser, setCurrentUser, loading,logout }}>
             {children}
         </UserContext.Provider>
     )

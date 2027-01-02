@@ -28,6 +28,7 @@ console.log("Current User:", currentUserId)
     const [message, setMessage] = useState("")
     const [messages, setMessages] = useState([])
     const [showEmoji, setShowEmoji] = useState(false)
+    const [presence, setPresence] = useState(null)
 console.log("Current User ID:", currentUserId)
 console.log("Selected User ID:", selectedUser?._id)
 console.log("Message:", message)
@@ -116,6 +117,50 @@ useEffect(() => {
 if (selectedUser?._id && profileUserId === selectedUser._id) {
     return <ProfileWindow contact={selectedUser} onClose={() => setProfileUserId(null)} />
 }
+
+useEffect(() => {
+    const userId = selectedUser?._id
+    if (!userId) return
+
+    const update = (data) => {
+        if (data.userId === userId) setPresence(data)
+    }
+    const ask = () => socket.emit("get-presence", userId, update)
+
+    socket.on("presence", update)
+    socket.on("connect", ask)
+    ask()
+
+    return () => {
+        socket.off("presence", update)
+        socket.off("connect", ask)
+    }
+}, [selectedUser?._id])
+
+const current = presence?.userId === selectedUser?._id ? presence : null
+
+const formatLastSeen = (value) => {
+    const date = new Date(value)
+    const time = date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+
+    const daysAgo = Math.round(
+        (new Date().setHours(0, 0, 0, 0) - new Date(date).setHours(0, 0, 0, 0)) / 86400000
+    )
+
+    if (daysAgo === 0) return `last seen today at ${time}`
+    if (daysAgo === 1) return `last seen yesterday at ${time}`
+    if (daysAgo < 7) {
+        return `last seen ${date.toLocaleDateString("en-IN", { weekday: "long" })} at ${time}`
+    }
+    return `last seen ${date.toLocaleDateString("en-IN")} at ${time}`
+}
+
+let statusText = ""
+if (current?.online) {
+    statusText = "online"
+} else if (current?.lastSeen) {
+    statusText = formatLastSeen(current.lastSeen)
+}
     return (
         <div className="flex h-full w-full overflow-hidden bg-white">
 
@@ -125,22 +170,29 @@ if (selectedUser?._id && profileUserId === selectedUser._id) {
 
                 <div className="flex h-20 shrink-0 items-center justify-between border-b border-gray-100 px-6">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-xl font-semibold text-green-700">
-                            {selectedUser?.name?.charAt(0).toUpperCase()}
-                        </div>
+                   <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-green-100 text-xl font-semibold text-green-700">
+    {selectedUser?.profilePhoto ? (
+        <img
+            src={selectedUser.profilePhoto}
+            alt={selectedUser.name}
+            className="h-full w-full object-cover"
+        />
+    ) : (
+        selectedUser?.name?.charAt(0).toUpperCase()
+    )}
+</div>
 
                         <div>
                             <h2 className="font-semibold text-gray-900">{selectedUser?.name}</h2>
-                            <p className="flex items-center gap-1.5 text-sm text-gray-500">
-                                <span className="h-2 w-2 rounded-full bg-green-500" />
-                                Online
-                            </p>
+{statusText && (
+    <p className="text-xs text-gray-500">{statusText}</p>
+)}
                         </div>
                     </div>
 
                     <div className="flex items-center gap-5 text-gray-600">
-                        <button><Video size={22} /></button>
-                        <button><Phone size={21} /></button>
+                        {/* <button><Video size={22} /></button>
+                        <button><Phone size={21} /></button> */}
                         <button><MoreVertical size={21} /></button>
                     </div>
                 </div>

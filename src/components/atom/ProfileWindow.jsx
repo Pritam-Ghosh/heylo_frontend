@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import {
     X, Phone, Video, Search, Bell, Star, Ban, Trash2, ChevronRight,
     Image as ImageIcon,
-    Check
+    Check,
+    Pencil
 } from 'lucide-react'
 import { api, ENDPOINT } from '@/lib/api'
 
@@ -11,10 +12,13 @@ import { userWrapper } from '@/context/UserContext'
 
 function ProfileWindow({ contact, onClose }) {
     const navigate = useNavigate()
-    const { currentUser, setCurrentUser } = userWrapper()
+const { currentUser, setCurrentUser, logout } = userWrapper()
     const user = contact || currentUser
     const photo = user?.profilePhoto
     const [uploading, setUploading] = useState(false)
+    const [editing, setEditing] = useState(false)
+    const [name, setName] = useState(null)
+const [status, setStatus] = useState(null)
 
     const handleUploadPhoto = async (file) => {
         if (!file) return
@@ -32,6 +36,28 @@ function ProfileWindow({ contact, onClose }) {
             setUploading(false)
         }
     }
+
+    const handleUpdateName = async () => {
+    if (!name.trim()) return
+    try {
+        const response = await api.patch(ENDPOINT.updateName, { name })
+        setCurrentUser(response.data.user)
+        setEditing(false)
+    } catch (error) {
+        console.log(error.response?.data?.message || error.message)
+    }
+}
+
+const handleUpdateStatus = async () => {
+    if (status === null) return
+    try {
+        const response = await api.patch(ENDPOINT.updateStatus, { status })
+        setCurrentUser(response.data.user)
+        setStatus(null)
+    } catch (error) {
+        console.log(error.response?.data?.message || error.message)
+    }
+}
     return (
         <>
             <section className="hidden w-full shrink-0 flex-col overflow-y-auto border-l border-gray-100 bg-white px-5 py-5 lg:flex">
@@ -74,7 +100,22 @@ function ProfileWindow({ contact, onClose }) {
                     </label>
 
 
-                    <h2 className="text-xl font-semibold text-gray-900">{user?.name}</h2>
+<div className="flex items-center gap-2">
+    <input
+        value={contact ? contact.name : name ?? currentUser?.name ?? ""}
+        readOnly={!!contact}
+        maxLength={50}
+        onChange={(e) => setName(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && !contact && handleUpdateName()}
+        className="w-40 text-center"
+    />
+
+    {!contact && (
+        <button onClick={handleUpdateName} className='flex-right'>
+            <Check size={16} />
+        </button>
+    )}
+</div>
 
                     <p className="mt-1 flex items-center gap-2 text-sm text-gray-500">
                         <span className="h-2 w-2 rounded-full bg-green-500" />
@@ -102,17 +143,26 @@ function ProfileWindow({ contact, onClose }) {
                 )}
 
 
-                <div className="border-b border-gray-100 py-5">
-                    <h4 className="mb-2 text-sm font-semibold text-gray-900">Status</h4>
-                    <div className='flex items-center justify-between'>
-                        <input className="text-sm w-full text-gray-500" placeholder='status...' />
-                        <button>
-                            <Check color='gray' />
-                        </button>
+<div className="border-b border-gray-100 py-5">
+    <h4 className="mb-2 text-sm font-semibold text-gray-900">Status</h4>
+    <div className='flex items-center justify-between'>
+        <input
+            value={contact ? contact.status ?? "" : status ?? currentUser?.status ?? ""}
+            readOnly={!!contact}
+            maxLength={100}
+            onChange={(e) => setStatus(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && !contact && handleUpdateStatus()}
+            className="text-sm w-full text-gray-500 "
+            placeholder={contact ? "No status" : "status..."}
+        />
 
-                    </div>
-
-                </div>
+        {!contact && (
+            <button onClick={handleUpdateStatus}>
+                <Check color='gray' />
+            </button>
+        )}
+    </div>
+</div>
 
                 {contact && (
                     <>
@@ -147,11 +197,11 @@ function ProfileWindow({ contact, onClose }) {
                         </div>
                     </>
                 )}
-<div className='flex justify-center items-center'>
-<button className="mt-5 w-fit rounded bg-amber-500 px-2 py-1 ">
+                <div className='flex justify-center items-center'>
+        <button onClick={logout} className="mt-5 w-fit rounded bg-amber-500 px-2 py-1">
     Logout
 </button>
-</div>
+                </div>
 
 
             </section>

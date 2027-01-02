@@ -1,7 +1,8 @@
 import { io } from "socket.io-client";
 
   export const socket = io(import.meta.env.VITE_PUBLIC_API.replace("/api", ""),{
-      autoConnect: false
+       autoConnect: false,
+    withCredentials: true
   })
 
 
