@@ -260,7 +260,7 @@ if (current?.online) {
                         className="h-12 min-w-0 flex-1 rounded-full bg-gray-100 px-5 text-sm outline-none focus:ring-2 focus:ring-green-100"
                     />
 
-                    <button onClick={handleSend} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-600 text-white hover:bg-green-700">
+                    <button onClick={handleSend} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#04A784] text-white hover:bg-green-700">
                         <Send size={19} />
                     </button>
                 </div>

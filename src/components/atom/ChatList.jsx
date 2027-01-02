@@ -130,7 +130,7 @@ function ChatList({ setSelectedUser }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search or start a new chat"
-            className="w-full h-12 pl-11 pr-4 rounded-xl bg-[#F5F7F5] outline-none text-sm focus:ring-2 focus:ring-[#20C66B]/30"
+            className="w-full h-12 pl-11 pr-4 rounded-xl bg-[#F5F7F5] outline-none text-sm focus:ring-2 focus:ring-[#04A784]/30"
           />
         </div>
 
@@ -140,7 +140,7 @@ function ChatList({ setSelectedUser }) {
               key={filter}
               onClick={() => setActiveFilter(filter)}
               className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition ${activeFilter === filter
-                ? "bg-[#E5F9EB] text-[#159B50]"
+                ? "bg-[#E5F9EB] text-[#04A784]"
                 : "bg-gray-50 text-gray-500 hover:bg-gray-100"
                 }`}
             >
@@ -171,7 +171,7 @@ function ChatList({ setSelectedUser }) {
             >
 
               <div className="relative shrink-0">
-                <div className="w-12 h-12 overflow-hidden rounded-full bg-[#E5F9EB] text-[#159B50] flex items-center justify-center font-semibold text-lg">
+                <div className="w-12 h-12 overflow-hidden rounded-full bg-[#E5F9EB] text-[#04A784] flex items-center justify-center font-semibold text-lg">
                   {chat.profilePhoto ? (
                     <img
                       src={chat.profilePhoto}
@@ -184,7 +184,7 @@ function ChatList({ setSelectedUser }) {
                 </div>
 
                 {chat.online && (
-                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#20C66B] border-2 border-white rounded-full" />
+                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#04A784] border-2 border-white rounded-full" />
                 )}
               </div>
 
@@ -203,14 +203,14 @@ function ChatList({ setSelectedUser }) {
                 <div className="flex items-center justify-between gap-2 mt-1">
 
                   <div className="flex items-center gap-1 min-w-0">
-                    <CheckCheck size={16} className="text-[#20B968] shrink-0" />
+                    <CheckCheck size={16} className="text-[#04A784] shrink-0" />
                     <p className="text-sm text-gray-500 truncate">
                       {chat.message}
                     </p>
                   </div>
 
                   {chat.unread > 0 && (
-                    <span className="min-w-5 h-5 px-1 rounded-full bg-[#20C66B] text-white text-xs flex items-center justify-center">
+                    <span className="min-w-5 h-5 px-1 rounded-full bg-[#04A784] text-white text-xs flex items-center justify-center">
                       {chat.unread}
                     </span>
                   )}

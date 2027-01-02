@@ -43,7 +43,7 @@ const {currentUser} = userWrapper()
               className={({ isActive }) =>
                 `w-12 h-12 flex items-center justify-center rounded-2xl transition-all ${
                   isActive
-                    ? "bg-[#E5F9EB] text-[#20C66B]"
+                    ? "bg-[#E5F9EB] text-[#04A784]"
                     : "text-gray-500 hover:bg-gray-100"
                 }`
               }
@@ -79,7 +79,7 @@ const {currentUser} = userWrapper()
     className={({ isActive }) =>
         `w-12 h-12 shrink-0 overflow-hidden flex items-center justify-center rounded-full transition-all ${
             isActive
-                ? "bg-[#20C66B] text-white ring-2 ring-[#20C66B] ring-offset-2"
+                ? "bg-[#04A784] text-white ring-2 ring-[#04A784] ring-offset-2"
                 : "bg-gray-100 text-gray-500 hover:bg-gray-200"
         }`
     }

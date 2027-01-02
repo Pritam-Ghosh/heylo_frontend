@@ -118,7 +118,7 @@ export default function Login() {
 
           <div className="relative flex justify-center items-center mt-8 mb-8">
 
-            <div className="absolute w-80 h-80 rounded-full bg-[#20C66B]/15" />
+            <div className="absolute w-80 h-80 rounded-full bg-[#04A784]/15" />
 
             <div className="relative w-64 h-[390px] rounded-[40px] border-[9px] border-[#53675B] bg-white shadow-2xl rotate-[-5deg] p-3">
 
@@ -128,7 +128,7 @@ export default function Login() {
 
               <div className="flex items-center gap-2 border-b border-gray-200 pb-4">
 
-                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-[#20C66B]">
+                <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-[#04A784]">
                   <Users size={19} />
                 </div>
 
@@ -142,7 +142,7 @@ export default function Login() {
                   </p>
                 </div>
 
-                <span className="ml-auto w-2.5 h-2.5 rounded-full bg-[#20C66B]" />
+                <span className="ml-auto w-2.5 h-2.5 rounded-full bg-[#04A784]" />
 
               </div>
 
@@ -182,7 +182,7 @@ export default function Login() {
                   Type a message...
                 </span>
 
-                <div className="w-9 h-9 rounded-full bg-[#20C66B] flex items-center justify-center text-white">
+                <div className="w-9 h-9 rounded-full bg-[#04A784] flex items-center justify-center text-white">
                   <Send size={16} />
                 </div>
 
@@ -191,11 +191,11 @@ export default function Login() {
             </div>
 
 
-            <div className="absolute -bottom-2 left-4 bg-white border border-green-100 shadow-lg rounded-2xl p-4 text-[#20C66B]">
+            <div className="absolute -bottom-2 left-4 bg-white border border-green-100 shadow-lg rounded-2xl p-4 text-[#04A784]">
               <MessageCircle size={32} />
             </div>
 
-            <div className="absolute top-4 right-2 text-[#20C66B]">
+            <div className="absolute top-4 right-2 text-[#04A784]">
               <Zap size={35} />
             </div>
 
@@ -204,7 +204,7 @@ export default function Login() {
 
           <div className="flex items-center gap-3">
 
-            <div className="w-10 h-1 rounded-full bg-[#20C66B]" />
+            <div className="w-10 h-1 rounded-full bg-[#04A784]" />
 
             <p className="text-gray-500 text-sm">
               Simple conversations. Closer connections.
@@ -272,7 +272,7 @@ export default function Login() {
                       onChange={handleChange}
                       type="email"
                       placeholder="you@example.com"
-                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#20C66B]"
+                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#04A784]"
                     />
 
                   </div>
@@ -289,7 +289,7 @@ export default function Login() {
 
                     <Link
                       to="/forgot-password"
-                      className="text-sm font-medium text-[#20B968] hover:text-green-700"
+                      className="text-sm font-medium text-[#04A784] hover:text-green-700"
                     >
                       Forgot password?
                     </Link>
@@ -310,7 +310,7 @@ export default function Login() {
                       value={formData.password}
                       onChange={handleChange}
                       placeholder="Enter your password"
-                      className="h-12 pl-11 pr-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#20C66B]"
+                      className="h-12 pl-11 pr-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#04A784]"
                     />
 
                     <Eye
@@ -325,7 +325,7 @@ export default function Login() {
 
                 <Button
                   type="submit"
-                  className="w-full h-12 rounded-xl bg-[#20C66B] text-white hover:bg-[#19AE5B] text-base font-semibold shadow-md shadow-green-100"
+                  className="w-full h-12 rounded-xl bg-[#04A784] text-white hover:bg-[#04A784] text-base font-semibold shadow-md shadow-green-100"
                 >
                   Sign in
                   <ArrowRight size={19} className="ml-2" />
@@ -376,7 +376,7 @@ export default function Login() {
 
                 <Link
                   to="/signup"
-                  className="font-semibold text-[#20B968] hover:text-green-700"
+                  className="font-semibold text-[#04A784] hover:text-green-700"
                 >
                   Create account
                 </Link>

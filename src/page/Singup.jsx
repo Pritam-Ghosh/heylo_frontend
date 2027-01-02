@@ -96,12 +96,12 @@ export default function Signup() {
 
           <div className="relative flex justify-center items-center mt-12 mb-12">
 
-            <div className="absolute w-80 h-80 rounded-full bg-[#20C66B]/15" />
+            <div className="absolute w-80 h-80 rounded-full bg-[#04A784]/15" />
 
             <div className="relative w-64 h-64 rounded-[40px] bg-white shadow-2xl flex flex-col items-center justify-center gap-5 rotate-[-5deg]">
 
               <div className="w-24 h-24 rounded-3xl bg-[#E5F9EB] flex items-center justify-center">
-                <Users size={48} className="text-[#20C66B]" />
+                <Users size={48} className="text-[#04A784]" />
               </div>
 
               <div className="text-center">
@@ -113,11 +113,11 @@ export default function Signup() {
                 </p>
               </div>
 
-              <div className="absolute -bottom-5 -right-5 w-14 h-14 rounded-2xl bg-[#20C66B] flex items-center justify-center text-white shadow-lg">
+              <div className="absolute -bottom-5 -right-5 w-14 h-14 rounded-2xl bg-[#04A784] flex items-center justify-center text-white shadow-lg">
                 <MessageCircle size={28} />
               </div>
 
-              <div className="absolute -top-5 -left-5 text-[#20C66B]">
+              <div className="absolute -top-5 -left-5 text-[#04A784]">
                 <Zap size={35} />
               </div>
 
@@ -125,7 +125,7 @@ export default function Signup() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="w-10 h-1 rounded-full bg-[#20C66B]" />
+            <div className="w-10 h-1 rounded-full bg-[#04A784]" />
             <p className="text-gray-500 text-sm">
               Simple conversations. Closer connections.
             </p>
@@ -175,7 +175,7 @@ export default function Signup() {
                       onChange={handleChange}
                       type="text"
                       placeholder="Enter your full name"
-                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#20C66B]"
+                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#04A784]"
                     />
                   </div>
                 </div>
@@ -192,7 +192,7 @@ export default function Signup() {
                       onChange={handleChange}
                       type="email"
                       placeholder="you@example.com"
-                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#20C66B]"
+                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#04A784]"
                     />
                   </div>
                 </div>
@@ -209,7 +209,7 @@ export default function Signup() {
                       onChange={handleChange}
                       type="password"
                       placeholder="Create a password"
-                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#20C66B]"
+                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#04A784]"
                     />
                   </div>
                 </div>
@@ -226,14 +226,14 @@ export default function Signup() {
                       onChange={handleChange}
                       type="password"
                       placeholder="Confirm your password"
-                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#20C66B]"
+                      className="h-12 pl-11 rounded-xl bg-[#F5FAF6] border-gray-200 focus-visible:ring-[#04A784]"
                     />
                   </div>
                 </div>
 
                 <Button type="submit"
 
-                  className="w-full h-12 rounded-xl bg-[#20C66B] text-white hover:bg-[#19AE5B] text-base font-semibold shadow-md shadow-green-100"
+                  className="w-full h-12 rounded-xl bg-[#04A784] text-white hover:bg-[#04A784] text-base font-semibold shadow-md shadow-green-100"
                 >
                   Create account
                   <ArrowRight size={19} className="ml-2" />
@@ -241,7 +241,7 @@ export default function Signup() {
               </form>
               <p className="text-center text-sm text-gray-500">
                 Already have an account?{" "}
-                <Link to="/login" className="font-semibold text-[#20B968] hover:text-green-700">
+                <Link to="/login" className="font-semibold text-[#04A784] hover:text-green-700">
                   Sign in
                 </Link>
               </p>
