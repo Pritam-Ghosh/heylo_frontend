@@ -67,8 +67,8 @@ function ChatList({setSelectedUser }) {
     }
   ]
 const navigate  = useNavigate()
-  const filters = ["All", "Unread", "Favorites", "Groups"]
-
+  // const filters = ["All", "Unread", "Favorites", "Groups"]
+  const filters = []
   const filteredChats = chats.filter((chat) => {
     const matchesSearch = chat.name.toLowerCase().includes(search.toLowerCase())
 

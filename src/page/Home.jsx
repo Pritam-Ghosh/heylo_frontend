@@ -1,5 +1,6 @@
 import ChatWindow from '@/components/atom/ChatWindow'
-import { api, ENDPOINT } from '@/lib/api'
+import { userWrapper } from '@/context/UserContext'
+
 import { socket } from '@/lib/socket'
 import { MessageCircle } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
@@ -7,20 +8,22 @@ import { useOutletContext, useParams } from 'react-router-dom'
 
 function Home() {
   const { selectedUser } = useOutletContext();
-  const [currentUser, setCurrentUser] = useState(null);
+  // const [currentUser, setCurrentUser] = useState(null);
+const { currentUser, loading } = userWrapper()
 
-  useEffect(() => {
-    const handleProfile = async () => {
-      try {
-        const resp = await api.get(ENDPOINT.profile)
-        console.log("profile: ", resp)
-        setCurrentUser(resp.data.user)
-      } catch (err) {
-        console.log("err: ", err.message)
-      }
-    }
-    handleProfile()
-  }, [])
+
+  // useEffect(() => {
+  //   const handleProfile = async () => {
+  //     try {
+  //       const resp = await api.get(ENDPOINT.profile)
+  //       console.log("profile: ", resp)
+  //       setCurrentUser(resp.data.user)
+  //     } catch (err) {
+  //       console.log("err: ", err.message)
+  //     }
+  //   }
+  //   handleProfile()
+  // }, [])
 
   useEffect(() => {
     const userId = currentUser?._id
@@ -34,7 +37,7 @@ function Home() {
     }
   }, [currentUser])
 
-
+if (loading) return <div>Loading...</div>
   if (!selectedUser) {
     return <>
       <div className="flex h-full flex-col items-center justify-center bg-muted/30">

@@ -8,13 +8,16 @@ import {
   UserCircle,
   Bell
 } from "lucide-react"
+import { userWrapper } from "@/context/UserContext"
 
 function Navigation() {
   const navItems = [
     { icon: MessageCircle, path: "/", label: "Chats" },
-    { icon: CircleDot, path: "/status", label: "Status" },
-    { icon: Users, path: "/communities", label: "Communities" }
+    // { icon: CircleDot, path: "/status", label: "Status" },
+    // { icon: Users, path: "/communities", label: "Communities" }
   ]
+
+const {currentUser} = userWrapper()
 
   return (
     <aside className="w-[76px] h-screen bg-white border-r border-gray-200 flex flex-col items-center py-5">
@@ -53,14 +56,14 @@ function Navigation() {
       </nav>
 
       <div className="flex flex-col items-center gap-5">
-
+{/* 
         <button
           type="button"
           title="Notifications"
           className="w-12 h-12 flex items-center justify-center rounded-2xl text-gray-500 hover:bg-gray-100"
         >
           <Bell size={22} />
-        </button>
+        </button> */}
 
         <button
           type="button"
@@ -81,7 +84,7 @@ function Navigation() {
             }`
           }
         >
-          <UserCircle size={25} />
+       {currentUser?.name?.charAt(0).toUpperCase() || "U"}
         </NavLink>
 
       </div>
