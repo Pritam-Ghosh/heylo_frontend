@@ -1,28 +1,14 @@
-import { api, ENDPOINT } from '@/lib/api'
-import { useEffect, useState } from 'react'
 import { Navigate, Outlet } from 'react-router-dom'
+import { userWrapper } from '@/context/UserContext'
 
 function ProtectedRoute() {
-    const [isAuthenticated, setIsAuthenticated] = useState(null)
+    const { currentUser, loading } = userWrapper()
 
-    useEffect(() => {
-        const checkAuth = async () => {
-            try {
-                await api.get(ENDPOINT.profile)
-                setIsAuthenticated(true)
-            } catch (err) {
-                setIsAuthenticated(false)
-            }
-        }
-
-        checkAuth()
-    }, [])
-
-    if (isAuthenticated === null) {
+    if (loading) {
         return <div>Loading...</div>
     }
 
-    return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />
+    return currentUser ? <Outlet /> : <Navigate to="/login" replace />
 }
 
 export default ProtectedRoute

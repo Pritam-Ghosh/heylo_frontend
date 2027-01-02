@@ -25,6 +25,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { api, ENDPOINT } from "@/lib/api";
 import { GoogleLogin } from "@react-oauth/google";
+import { userWrapper } from "@/context/UserContext";
 
 export default function Login() {
 
@@ -34,6 +35,7 @@ export default function Login() {
   })
 
   const navigate = useNavigate()
+  const { setCurrentUser } = userWrapper()
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -54,6 +56,7 @@ export default function Login() {
         return
       }
       if (resp.data.status === "success") {
+        setCurrentUser(resp.data.user)
         toast.success("Login successfully!")
         navigate("/")
         console.log("hi")
@@ -72,6 +75,7 @@ export default function Login() {
       })
 
       if (resp.data.status === "success") {
+        setCurrentUser(resp.data.user)
         toast.success("Google login successful!")
         navigate("/")
       }
