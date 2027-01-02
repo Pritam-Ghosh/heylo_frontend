@@ -9,7 +9,8 @@ signup: "/auth/signup",
 profile: "/auth/profile",
 allUser: "/auth/allUser",
     googleLogin: "/auth/google-login",
-     messages: (userId) => `/messages/${userId}`
+     messages: (userId) => `/messages/${userId}`,
+     uploadProfilePhoto: "/auth/upload-profile-photo",
 }
 
 

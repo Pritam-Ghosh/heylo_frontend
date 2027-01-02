@@ -25,6 +25,7 @@ function App() {
           <Route path="/" element={<AppLayout />}>
             <Route index element={<Home />} />
             <Route path="/chat/:id" element={<Home />} />
+            <Route path="chat/:id/info" element={<ProfileWindow />} />
             <Route path="profile" element={<ProfileWindow />} />
           </Route>
         </Route>

@@ -164,16 +164,23 @@ const navigate  = useNavigate()
               className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-[#F5FAF6] transition"
             >
 
-              <div className="relative shrink-0">
-                <div className="w-12 h-12 rounded-full bg-[#E5F9EB] text-[#159B50] flex items-center justify-center font-semibold text-lg">
-      
-                  {chat.name?.charAt(0).toUpperCase()}
-                </div>
+             <div className="relative shrink-0">
+    <div className="w-12 h-12 overflow-hidden rounded-full bg-[#E5F9EB] text-[#159B50] flex items-center justify-center font-semibold text-lg">
+        {chat.profilePhoto ? (
+            <img
+                src={chat.profilePhoto}
+                alt={chat.name}
+                className="w-full h-full object-cover"
+            />
+        ) : (
+            chat.name?.charAt(0).toUpperCase()
+        )}
+    </div>
 
-                {chat.online && (
-                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#20C66B] border-2 border-white rounded-full" />
-                )}
-              </div>
+    {chat.online && (
+        <span className="absolute bottom-0 right-0 w-3 h-3 bg-[#20C66B] border-2 border-white rounded-full" />
+    )}
+</div>
 
               <div className="flex-1 min-w-0">
 

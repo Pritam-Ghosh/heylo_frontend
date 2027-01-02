@@ -1,6 +1,7 @@
 
 import { socket } from "@/lib/socket"
 import { api,ENDPOINT } from "@/lib/api"
+import ProfileWindow from "./ProfileWindow"
 import {
     Video,
     Phone,
@@ -31,7 +32,7 @@ console.log("Current User ID:", currentUserId)
 console.log("Selected User ID:", selectedUser?._id)
 console.log("Message:", message)
 
-
+const [profileUserId, setProfileUserId] = useState(null)
 useEffect(() => {
     
     const handleReceiveMessage = (data) => {
@@ -112,6 +113,9 @@ useEffect(() => {
 
     getMessages()
 }, [selectedUser?._id, currentUserId])
+if (selectedUser?._id && profileUserId === selectedUser._id) {
+    return <ProfileWindow contact={selectedUser} onClose={() => setProfileUserId(null)} />
+}
     return (
         <div className="flex h-full w-full overflow-hidden bg-white">
 

@@ -73,19 +73,27 @@ const {currentUser} = userWrapper()
           <Settings size={22} />
         </button>
 
-        <NavLink
-          to="/profile"
-          title="Profile"
-          className={({ isActive }) =>
-            `w-12 h-12 flex items-center justify-center rounded-full transition-all ${
-              isActive
-                ? "bg-[#20C66B] text-white"
+<NavLink
+    to="/profile"
+    title="Profile"
+    className={({ isActive }) =>
+        `w-12 h-12 shrink-0 overflow-hidden flex items-center justify-center rounded-full transition-all ${
+            isActive
+                ? "bg-[#20C66B] text-white ring-2 ring-[#20C66B] ring-offset-2"
                 : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-            }`
-          }
-        >
-       {currentUser?.name?.charAt(0).toUpperCase() || "U"}
-        </NavLink>
+        }`
+    }
+>
+    {currentUser?.profilePhoto ? (
+        <img
+            src={currentUser.profilePhoto}
+            alt="Profile"
+            className="w-full h-full object-cover"
+        />
+    ) : (
+        currentUser?.name?.charAt(0).toUpperCase() || "U"
+    )}
+</NavLink>
 
       </div>
 
